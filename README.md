@@ -19,8 +19,7 @@ The objective of this prototype is to deliver a tactile culinary sandbox where p
 
 To guide reader through the project, **Section 2** documents the technical systems and custom C# mechanics implemented across the scene. **Section 3** breaks down the key physics, rendering, and XR interaction bugs encountered and resolved during development.**Section 4** evaluates the prototype's limitations, specifically the oversight of a formal VR User Interface, and the reflections on the module's learning outcome.
 
-![Kitchen Overview](docs/images/kitchen-overview.png)
-*(Replace with a screenshot of your full VR kitchen scene)*
+[Kitchen Overview](docs/images/full_kitchen_scene.png)
 
 ---
 
@@ -33,23 +32,34 @@ I used Unity physics joints so the kitchen furniture feels solid when you pull i
 * **Cabinet Drawer:** I added `ConfigurableJoint` to the drawer so it only slides straight in and out along one axis. By adjusting the damping and setting `XRGrabInteractable` to **Velocity Tracking**, the drawer slides smoothly without flying away.
 * **Fridge, Oven, and Microwave Doors:** Each door uses a `HingeJoint` with angle limits so it stops naturally when the door opens or closes. I wrote a small script (`DoorLatch.cs`) that turns on the hinge spring when the door is almost shut. This lets the door stay open while you put food inside the fridge, oven or microwave, then snap tightly closed when you push it shut.
 
-![Physics Joints Setup](docs/images/joints-inspector.png)
-*(Replace with a screenshot of your `ConfigurableJoint` / `HingeJoint` Inspector setup)*
+[Physics Joints Setup](docs/images/physics_joint_setup.png)
 
 ### 2.2 Working Appliances and Kitchen Environment
 Once the doors and drawers worked properly, I scripted the appliances sop they react to user interactions step by step:
 * **Microwave (`MicrowaveController.cs`):** The microwave works with three states (`Idle, Running, and Done`). Pressing the small buttons on the microwave picks a cooking time and show it on a TextMeshPro screen that I placed right at the outer layer of a ouput screen. Pressing the button checks that the door is shut, locks the door, turns on an orange window glow, and plays a looping 3D hum. When the timer hits zero, the hum stops, the door unlovks, the window turns back to normal, and any food inside would start steaming. (`HeatableFood.cs`).
+
+[Heatable Food](docs/images/heatable_food.png)
+
 * **Stove and Oven Cooking (`StoveBurner.cs`, `OvenRoaster.cs`):** To ignite the gas stove, you have to hold a lit lighter near the burner while pressing the stove knob. (The lighter is stored inside the drawer next to the stove) Once the stove is lit, it will have flame crackling sound. Pressing the knob again turns the flame and crackling sound off. For the oven, pressing the knob in the center turns on the orange glow and oven sound, and any raw lamb chops placed inside will roast into cooked lamb.
+
+[Oven Roaster](docs/images/oven_roaster.png)
+
 * **Clock, Sun, and Ceiling Fan:** A grabbable remote toggles the ceiling fan and light (RotateObject.cs). I also added a digital clock (`RealTimeClockAndSun.cs`) that reads the real-world time from the computer and rotates the Directional Light so the sunlight matches the time of day.
+
+[Real Time Clock And Sun](docs/images/real_time_clock_and_sun.png)
 
 
 ### 2.3 Water, Steam, Slicing, and Eating
 To tie the kitchen together into a cooking loop, I used particle systems and trigeer zones to drive the gameplay:
 * **Liquid Filling and Boiling:** Turning on the sink tap or coffee marchine plays liquid particle stream (`ToggleParticle.cs`) with 3D collision turned on. Pots and cups (`FillableContainer.cs`) will detect when droplets hit them and slowly fill up the container. Putting a filled pot on a lit stove burner (`BoilablePot.cs`) heats it until it boils and produces steam.
-* **Slicing and Eating:** There is a kitchen knife hanging on a wall socket. Touching the whole lamb with the blade (`SliceableFood.cs`) swaps the lamb into individual chop prefabs ready for the oven. Player can pick up food and bring the food up to a `MouthZone`trigger at the Main Camera to eat it (`ConsumableFood.cs`).
 
-![Cooking and Boiling Loop](docs/images/stove-cooking.png)
-*(Replace with a screenshot of the boiling pot, and sliced/roasted lamb chops)*
+[Fillable Container](docs/images/fillable_and_boilable_pot.png)
+
+* **Slicing and Eating:** There is a kitchen knife hanging on a wall socket. Touching the whole lamb with the blade (`SliceableObject.cs`) swaps the lamb into individual chop prefabs ready for the oven. Player can pick up food and bring the food up to a `MouthZone`trigger at the Main Camera to eat it (`ConsumableFood.cs`).
+
+[Sliceable Object](docs/images/sliceable_object.png)
+
+[Consumable Food](docs/images/consumable_food.png)
 
 ---
 
