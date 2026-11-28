@@ -5,9 +5,9 @@
 ## Table of Contents
 1. [Project Overview](#1-project-overview)
 2. [Documented Technical Achievements](#2-documented-technical-achievements)
-3. [Technical Challenges And Solutions](#3-technical-challenges--solutions)
-4. [Limitations and Reflection](#4-limittions--critical-reflection)
-5. [Project Setup And Controls](#5-project-setup--controls)
+3. [Technical Challenges And Solutions](#3-technical-challenges-and-solutions)
+4. [Limitations and Reflection](#4-limitations-and-critical-reflection)
+5. [Project Setup And Controls](#5-project-setup-and-controls)
 
 ---
 
