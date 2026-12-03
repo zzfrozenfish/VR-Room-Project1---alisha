@@ -21126,11 +21126,6 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!1 &1308763427 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5753845604997048158, guid: a742bb07c68d7b644ab99195b3b5eeb7, type: 3}
-  m_PrefabInstance: {fileID: 1326531318}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1312603036
 GameObject:
   m_ObjectHideFlags: 0
@@ -22147,29 +22142,14 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6264650339592415642, guid: a742bb07c68d7b644ab99195b3b5eeb7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2118718065}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5753845604997048158, guid: a742bb07c68d7b644ab99195b3b5eeb7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1326531323}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a742bb07c68d7b644ab99195b3b5eeb7, type: 3}
---- !u!114 &1326531323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1308763427}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b5b56c5562b06f0428d0d190cd52c22c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::rotation
 --- !u!114 &1326531324 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5280175805678450220, guid: a742bb07c68d7b644ab99195b3b5eeb7, type: 3}
   m_PrefabInstance: {fileID: 1326531318}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1308763427}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a7f251fe27271a5419bb3a1e74c89e4d, type: 3}
